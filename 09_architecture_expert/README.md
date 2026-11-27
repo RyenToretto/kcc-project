@@ -1,21 +1,33 @@
-# `09_architecture_expert` | 架构与专家工程
+# `09_architecture_expert` | 架构与专家工程化
 
-- **目标**: 架构与专家工程
-- **前置**: 06+07
-- **核心**: 模块化、埋点、团队规范
-- **引擎**: Cocos Creator 3.8.x；平台：抖音小游戏
-- **验证**: `npx tsx scripts/verify_modules.ts 09_architecture_expert`
+- **目标**: 模块边界、配置驱动、埋点、审核清单、多端构建差异意识
+- **前置**: 00～08；准备带人/长线项目
+- **状态**: ✅ 已全量生成
 
-## 资料（明文 URL）
+## 课表
 
-- Cocos 3.8 手册: https://docs.cocos.com/creator/3.8/manual/zh/
-- 抖音小游戏文档中心入口: https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/overview
-- 发布到抖音小游戏: https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-bytedance-mini-game.html
-
-## 章节进度
-
-| 编号 | 内容 | 状态 |
+| 子目录 | 文件 | 内容 |
 | --- | --- | --- |
-| — | 用 Cursor + cocos-study-generator 按根 README 细化生成 | 📝 / 部分 🌱 |
+| `00_boundaries/` | `L00_ModuleBoundaryMap.ts` | 玩法/UI/平台/商业化边界 |
+| `01_config_driven/` | `L00_FeatureFlagTable.ts` | 功能开关与关卡配置门面 |
+| `02_telemetry/` | `L00_AnalyticsFacade.ts` | 埋点门面（假上报） |
+| `03_release/` | `L00_LaunchChecklist.ts` | 上架前检查项机器可读 |
+| `03_release/` | `CHECKLIST_expert_release.md` | 人工审核清单 |
 
-详见根 README 第三阶段拆解。
+## 资料
+
+1. 手册总入口（按需回查各章）  
+   https://docs.cocos.com/creator/3.8/manual/zh/
+2. 抖音发布  
+   https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-bytedance-mini-game.html
+3. 运营规范  
+   https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/norms
+4. 分包与远程  
+   https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/subpackage.html  
+   https://docs.cocos.com/creator/3.8/manual/zh/asset/cache-manager.html
+
+## 验收
+
+- [ ] 能画出模块依赖图（平台适配不侵入玩法）
+- [ ] 上架清单可逐项勾选
+- [ ] `npx tsx scripts/verify_modules.ts 09_architecture_expert` 通过
