@@ -14,11 +14,11 @@ Cocos Creator（默认 **3.8.x**）+ **抖音小游戏** 从零到精通的个�
 | 03_gameplay_systems/ | 状态机、对象池、关卡流 | ✅ 已全量生成 |
 | 04_douyin_publish/ | 发布抖音小游戏全流程 | ✅ 已全量生成 |
 | 05_ads_share_growth/ | 激励视频、分享、增长 | ✅ 已全量生成 |
-| 06_assets_perf/ | 分包、远程资源、性能 | 📝 待全量生成 |
-| 07_backend_rank/ | 存档、排行榜、开放数据域 | 📝 待全量生成 |
-| 08_advanced_3d_physics/ | 3D / 物理 / 动画进阶 | 📝 待全量生成 |
-| 09_architecture_expert/ | 架构与专家工程化 | 📝 待全量生成 |
-| 10_capstone_minigame/ | 超小品毕业项目 | 📝 待全量生成 |
+| 06_assets_perf/ | 分包、远程资源、性能 | ✅ 已全量生成 |
+| 07_backend_rank/ | 存档、排行榜、开放数据域 | ✅ 已全量生成 |
+| 08_advanced_3d_physics/ | 3D / 物理 / 动画进阶 | ✅ 已全量生成 |
+| 09_architecture_expert/ | 架构与专家工程化 | ✅ 已全量生成 |
+| 10_capstone_minigame/ | 超小品毕业项目 | ✅ 已全量生成 |
 
 ## 环境
 
