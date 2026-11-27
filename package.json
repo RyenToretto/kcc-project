@@ -1,0 +1,19 @@
+{
+  "name": "kcc-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cocos Creator + 抖音小游戏 从零到精通的个人学习仓库",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify": "tsx scripts/verify_modules.ts",
+    "verify:dir": "tsx scripts/verify_modules.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

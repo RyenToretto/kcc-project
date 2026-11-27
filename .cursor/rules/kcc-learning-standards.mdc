@@ -1,0 +1,25 @@
+# kcc_project 学习与代码生成规范
+
+生成或补课前，先读取并遵循 skill：
+`.cursor/skills/cocos-study-generator/SKILL.md`（含 templates / roadmap）。
+
+## 1. 目录与文件编号（必须从 `00_` 开始）
+- 阶段目录：`00_editor_basics`、`01_ts_components`… 按学习顺序递增。
+- 课文件命名：`L00_TopicName.ts`（逻辑/适配器课，可 `tsx` 跑通）；编辑器操作清单可用同目录 `CHECKLIST_*.md`。
+- 引擎版本默认 **Cocos Creator 3.8.x**；发布目标默认 **抖音小游戏**。
+- 学习者起点：会 JS/ES6，正在或已学 `kts-project`；**不要默认已会游戏引擎**。
+
+## 2. 单课标准结构（`L*.ts`）
+- 顶部注释块：主题、难度、前置、对比、在小游戏/商业化中的用途。
+- 直观版 + 进阶版（有价值时）；中文逐行注释。
+- 导出 `runTests()` + `bootstrap()`；失败用 `node:assert/strict`。
+- **离线可测**：平台 API（`tt.*`）用假适配器模拟，禁止依赖真机广告网络才能过测。
+
+## 3. 链接与资料规范（强制）
+- README / 阶段文档中的资料链接必须是**明文完整 URL**（不要用 Markdown 超链接语法藏 URL）。
+- 只允许已核实的官方文档或明确标注「第三方」的真实页面；禁止占位/假链接。
+- 优先：https://docs.cocos.com/creator/3.8/manual/zh/ 与 https://developer.open-douyin.com/
+
+## 4. 验证与提交
+- `npm run verify` 或 `npx tsx scripts/verify_modules.ts <目录>`。
+- 全自动时：一阶段一 commit；用户要求再 push；禁止 force push。
