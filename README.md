@@ -9,7 +9,7 @@ Cocos Creator（默认 **3.8.x**）+ **抖音小游戏** 从零到精通的个�
 | 路径 | 阶段焦点 | 状态 |
 | --- | --- | --- |
 | 00_editor_basics/ | Dashboard、工程结构、编辑器 | ✅ 已全量生成 |
-| 01_ts_components/ | 组件 / 生命周期 / 属性 | 📝 待全量生成 |
+| 01_ts_components/ | 组件 / 生命周期 / 属性 | ✅ 已全量生成 |
 | 02_scene_ui_2d/ | 场景、2D 渲染、UI | 📝 待全量生成 |
 | 03_gameplay_systems/ | 状态机、对象池、关卡流 | 🌱 种子课 |
 | 04_douyin_publish/ | 发布抖音小游戏全流程 | 📝 待全量生成 |
