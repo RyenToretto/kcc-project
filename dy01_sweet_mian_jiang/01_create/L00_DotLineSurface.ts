@@ -73,6 +73,67 @@ export function dotsToPerlerGrid(
   return grid
 }
 
+/** 色号色板：创作与说明书共用；cells 只存 id */
+export type PaletteColor = { id: string; hex: string; name?: string }
+
+export type PerlerSheet = {
+  cols: number
+  rows: number
+  palette: PaletteColor[]
+  /** cells[r][c] = palette.id | null */
+  cells: (string | null)[][]
+}
+
+export type MaterialStat = PaletteColor & { count: number }
+
+export function emptyPerlerSheet(cols: number, rows: number, palette: PaletteColor[]): PerlerSheet {
+  return {
+    cols,
+    rows,
+    palette,
+    cells: Array.from({ length: rows }, () => Array.from({ length: cols }, () => null)),
+  }
+}
+
+export function materialStats(sheet: PerlerSheet): MaterialStat[] {
+  const map = new Map<string, number>()
+  for (const row of sheet.cells) {
+    for (const id of row) {
+      if (!id) continue
+      map.set(id, (map.get(id) || 0) + 1)
+    }
+  }
+  const stats: MaterialStat[] = []
+  for (const p of sheet.palette) {
+    const count = map.get(p.id) || 0
+    if (count > 0) stats.push({ ...p, count })
+  }
+  for (const [id, count] of map) {
+    if (!sheet.palette.some((p) => p.id === id)) {
+      stats.push({ id, hex: '#888888', name: '未登记', count })
+    }
+  }
+  return stats.sort((a, b) => b.count - a.count || a.id.localeCompare(b.id))
+}
+
+/** 深色底用浅字，浅色底用深字 */
+export function contrastInk(hex: string): '#fff8f0' | '#1a1210' {
+  const h = hex.replace('#', '')
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+  const n = parseInt(full.slice(0, 6), 16)
+  if (Number.isNaN(n)) return '#1a1210'
+  const r = (n >> 16) & 255
+  const g = (n >> 8) & 255
+  const b = n & 255
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+  return lum < 0.55 ? '#fff8f0' : '#1a1210'
+}
+
+export function paletteHex(sheet: PerlerSheet, id: string | null): string | null {
+  if (!id) return null
+  return sheet.palette.find((p) => p.id === id)?.hex ?? null
+}
+
 /** 简单「是否像一件完整皮」的启发式：至少一面，或（拼豆）至少若干点 */
 export function isPublishable(d: SkinDraft, mode: 'normal' | 'perler'): boolean {
   if (mode === 'perler') return d.dots.length >= 4
@@ -105,6 +166,24 @@ export function runTests(): void {
   assert.equal(isPublishable(perler, 'perler'), true)
   const grid = dotsToPerlerGrid(perler.dots, 4, 2)
   assert.equal(grid[1]!.filter(Boolean).length >= 1, true)
+
+  const palette: PaletteColor[] = [
+    { id: 'H7', hex: '#1a1a1a', name: '黑' },
+    { id: 'F24', hex: '#e8789a', name: '玫粉' },
+    { id: 'H2', hex: '#f5f5f5', name: '白' },
+  ]
+  const sheet = emptyPerlerSheet(3, 2, palette)
+  sheet.cells[0]![0] = 'H7'
+  sheet.cells[0]![1] = 'F24'
+  sheet.cells[0]![2] = 'F24'
+  sheet.cells[1]![0] = 'H2'
+  const stats = materialStats(sheet)
+  assert.equal(stats[0]!.id, 'F24')
+  assert.equal(stats[0]!.count, 2)
+  assert.equal(stats.length, 3)
+  assert.equal(contrastInk('#1a1a1a'), '#fff8f0')
+  assert.equal(contrastInk('#f5f5f5'), '#1a1210')
+  assert.equal(paletteHex(sheet, 'F24'), '#e8789a')
 
   let badLine = false
   try {

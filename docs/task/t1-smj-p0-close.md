@@ -9,19 +9,20 @@
 | --- | --- | --- |
 | t1-smj-p0-close-01 | ✅ | 广场：按 Project / Pack 浏览；支持「下载这一套」（Web client + pw） |
 | t1-smj-p0-close-02 | ⭕️ | 激励：UI 可模拟「中途关闭不发奖」；每日免费 N 次可配置 |
-| t1-smj-p0-close-03 | ⭕️ | 拼豆：网格预览（非仅静图） |
+| t1-smj-p0-close-03 | ✅ | 拼豆说明书：格内色号 + 材料清单；`PERLER_SHEET.md` |
+| t1-smj-p0-close-03b | ✅ | 小山创作台入口（多类型）；拼豆格编辑+实时清单；其它类型占位 |
 | t1-smj-p0-close-04 | ⭕️ | 本游戏槽位：icon / panel 等可装备并在舞台可见 |
 | t1-smj-p0-close-05 | ⭕️ | 远程图策略说明 + client 支持换 baseURL（占位本地、余下可指 CDN） |
 | t1-smj-p0-close-06 | ⭕️ | Cocos 3.8 抖音工程骨架：读同一 manifest、假广告单测对齐 |
-| t1-smj-p0-close-07 | ⚠️ | Playwright：套装场景已覆盖；拼豆预览等新场景待补 |
+| t1-smj-p0-close-07 | ⚠️ | Playwright：拼豆说明书+创作台已覆盖；后续随新 UI 补 |
 
 ## 本阶段明确不做（标 ❎，勿开做）
 
 | 项 | 原因 |
 | --- | --- |
-| Web 创作台 / 非小山 UGC | PHASE1 明确 P1 |
+| 非小山开放 UGC | PHASE1 白名单仅小山 |
 | 支付 / IAP | 仅激励 |
-| 完整拼豆说明书导出 | MASTER P0 不做 |
+| 完整点线面画布（非拼豆）深度编辑 | 入口已有；画布深化属 P1 |
 | 真后端 API | P0 静态 manifest 即可 |
 
 ## 完成定义（P0 Web+门禁）

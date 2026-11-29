@@ -117,14 +117,61 @@ try {
   if (/套装已齐/.test(badgePack)) pass('08 套装进度已齐', badgePack.slice(0, 120))
   else fail('08 套装未显示已齐', badgePack.slice(0, 120))
 
+  // 拼豆说明书：色号格 + 材料清单
+  await page.locator('#modes .mode', { hasText: '单件' }).click()
+  await page.waitForTimeout(200)
+  await page.locator('#tabs .tab', { hasText: '拼豆' }).click()
+  await page.waitForTimeout(200)
+  await page.locator('#grid .card').first().click()
+  await page.locator('#dlg').waitFor({ state: 'visible', timeout: 5000 })
+  await page.locator('#dlgPerler .perler-cell').first().waitFor({ state: 'visible', timeout: 8000 })
+  const matHead = await page.locator('#dlgPerler .perler-materials-head').innerText()
+  const cellText = await page.locator('#dlgPerler .perler-cell').filter({ hasText: /\w+/ }).first().innerText()
+  if (/材料清单/.test(matHead) && /共\s*\d+\s*色/.test(matHead) && cellText.trim()) {
+    pass('09 拼豆说明书色号+清单', `${matHead} | cell=${cellText}`)
+  } else fail('09 拼豆说明书缺失', `${matHead} | ${cellText}`)
+  await shot(page, out, '09-perler-sheet')
+  await page.locator('#dlg button[value="cancel"]').click()
+  await page.waitForTimeout(200)
+
+  // 创作权限入口
+  await page.evaluate(() => localStorage.removeItem('smj_identity_v1'))
+  await page.reload({ waitUntil: 'networkidle', timeout: 60000 })
+  await page.locator('#btnIdentity').click()
+  await page.waitForTimeout(200)
+  const createVisible = await page.locator('#btnCreate').isVisible()
+  if (createVisible) pass('10 小山身份显示创作台入口')
+  else fail('10 创作台入口未出现')
+  await shot(page, out, '10-creator-entry')
+  await Promise.all([
+    page.waitForURL(/create\.html/, { timeout: 15000 }),
+    page.locator('#btnCreate').click(),
+  ]).catch(async () => {
+    await page.goto(new URL('create.html', BASE).href, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    })
+  })
+  await page.locator('#typeNav .tab', { hasText: '拼豆' }).waitFor({ state: 'visible', timeout: 10000 })
+  const types = await page.locator('#typeNav .tab').count()
+  if (types >= 5) pass('11 创作台多类型入口', `types=${types}`)
+  else fail('11 创作类型不足', `types=${types}`)
+  await page.locator('#editorGrid .editor-cell').nth(20).click()
+  await page.waitForTimeout(200)
+  const liveMat = await page.locator('#liveSheet .perler-materials-head').innerText()
+  if (/材料清单/.test(liveMat)) pass('12 拼豆创作实时清单', liveMat)
+  else fail('12 实时清单缺失', liveMat)
+  await shot(page, out, '11-create-perler')
+
+  await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 })
   await page.locator('#btnReset').click()
   await page.waitForTimeout(400)
   const resetSt = await page.locator('#status').innerText()
   const ticketsReset = await page.locator('#ticketBadge').innerText()
   if (/已重置/.test(resetSt) && /下载权 0/.test(ticketsReset)) {
-    pass('09 清空本地进度', `${resetSt} | ${ticketsReset}`)
-  } else fail('09 重置异常', `${resetSt} | ${ticketsReset}`)
-  await shot(page, out, '09-reset')
+    pass('13 清空本地进度', `${resetSt} | ${ticketsReset}`)
+  } else fail('13 重置异常', `${resetSt} | ${ticketsReset}`)
+  await shot(page, out, '12-reset')
 
   const bad = filterBenignConsole(report.consoleErrors)
   if (!bad.length && !report.pageErrors.length) pass('99 无异常 console/pageerror')

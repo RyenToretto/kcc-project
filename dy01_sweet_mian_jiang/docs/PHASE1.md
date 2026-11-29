@@ -29,9 +29,9 @@ https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms
 
 ## 明确不做（P1）
 
-- 普通用户开放创作
+- 普通用户开放创作（**小山有权限时必须有多类型创作入口**，见 `PERLER_SHEET.md`）
 - 支付 / IAP / 分成提现
-- 完整 Photoshop 级画板（先做点线面工具）
+- 完整 Photoshop 级画板（先做点线面工具；拼豆以色号格+材料清单为准）
 - 任意用户上传未审图（本期无 UGC 上传）
 
 ## 冷启动内容建议（小小山将将先产）

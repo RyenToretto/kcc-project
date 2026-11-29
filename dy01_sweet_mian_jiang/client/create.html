@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>甜面将 · 创作台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E酱%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./create.css" />
+  </head>
+  <body>
+    <div id="app" class="create-app">
+      <header class="top">
+        <div class="brand">
+          <span class="mark">酱</span>
+          <div>
+            <h1>创作台</h1>
+            <p>仅小小山将将 · 多类型点线面 / 拼豆</p>
+          </div>
+        </div>
+        <div class="meta">
+          <a class="btn ghost" href="./index.html">回广场</a>
+        </div>
+      </header>
+
+      <p id="gateMsg" class="gate-msg" hidden>无创作权限。请回广场切换为小山创作身份。</p>
+
+      <div id="studio" hidden>
+        <nav class="type-nav" id="typeNav" aria-label="创作类型"></nav>
+        <p class="hint" id="typeHint"></p>
+
+        <section id="perlerStudio" class="studio-panel" hidden>
+          <div class="toolbar">
+            <label>色号
+              <select id="paletteSelect"></select>
+            </label>
+            <button type="button" id="btnEraser" class="btn ghost">橡皮</button>
+            <button type="button" id="btnClear" class="btn ghost">清空</button>
+          </div>
+          <div class="studio-split">
+            <div id="editorGrid" class="editor-grid" aria-label="拼豆网格"></div>
+            <div id="liveSheet" class="live-sheet"></div>
+          </div>
+        </section>
+
+        <section id="genericStudio" class="studio-panel" hidden>
+          <div class="generic-card">
+            <h2 id="genericTitle">点 · 线 · 面</h2>
+            <p id="genericDesc"></p>
+            <ol>
+              <li>面：先铺主色块 / 剪影</li>
+              <li>线：勾轮廓与分区</li>
+              <li>点：细节与锚点</li>
+            </ol>
+            <p class="muted">本类型画布编辑器将按模板尺寸深化；当前已登记类型入口与发布目标槽位。</p>
+            <p id="genericSlot" class="slot-line"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./create.js"></script>
+  </body>
+</html>

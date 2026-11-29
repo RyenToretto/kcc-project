@@ -1,4 +1,8 @@
+import { renderPerlerSheet } from './perler-sheet.js'
+
 const STORAGE_KEY = 'smj_p0_state_v1'
+const IDENTITY_KEY = 'smj_identity_v1'
+const CREATOR_WHITELIST = ['小小山将将']
 
 const CATEGORY_LABELS = {
   all: '全部',
@@ -26,8 +30,29 @@ let activeProjectId = 'all'
 let selectedAsset = null
 /** @type {any} */
 let selectedPack = null
+/** @type {string} */
+let displayName = '游客'
 
 const $ = (id) => document.getElementById(id)
+
+function isCreator() {
+  return CREATOR_WHITELIST.includes(displayName)
+}
+
+function loadIdentity() {
+  displayName = localStorage.getItem(IDENTITY_KEY) || '游客'
+}
+
+function saveIdentity() {
+  localStorage.setItem(IDENTITY_KEY, displayName)
+}
+
+function refreshIdentityUi() {
+  const creator = isCreator()
+  $('identityLabel').textContent = creator ? `创作者：${displayName}` : '游客模式'
+  $('btnCreate').hidden = !creator
+  $('btnIdentity').textContent = creator ? '退出创作身份' : '切换为小山创作身份'
+}
 
 function assetUrl(file) {
   return `../assets/${file}`
@@ -218,24 +243,44 @@ function renderPackGrid(grid) {
   }
 }
 
-function openAssetDlg(a) {
+async function openAssetDlg(a) {
   selectedAsset = a
   selectedPack = null
   $('dlgTitle').textContent = a.name
-  $('dlgImg').src = assetUrl(a.file)
-  $('dlgImg').style.display = 'block'
   $('dlgDesc').textContent = `${a.category} / ${a.slot} · 作者 ${a.author}${
     owned.has(a.id) ? ' · 已在库中' : a.free ? ' · 免费可领' : ' · 需消耗下载权'
   }`
   $('dlgDownload').textContent = '下载'
   $('dlgDownload').hidden = false
-  $('dlgEquip').hidden = false
+  $('dlgEquip').hidden = a.category === 'perler'
+  const perlerBox = $('dlgPerler')
+  perlerBox.hidden = true
+  perlerBox.innerHTML = ''
+  if (a.category === 'perler' && a.source) {
+    $('dlgImg').style.display = 'none'
+    try {
+      const sheet = await (await fetch(assetUrl(a.source))).json()
+      perlerBox.hidden = false
+      renderPerlerSheet(perlerBox, sheet)
+      $('dlgDesc').textContent += ' · 说明书：格内色号 + 材料清单'
+    } catch (err) {
+      console.error(err)
+      $('dlgImg').src = assetUrl(a.file)
+      $('dlgImg').style.display = 'block'
+      $('dlgDesc').textContent += ' · 说明书加载失败，已回退静图'
+    }
+  } else {
+    $('dlgImg').src = assetUrl(a.file)
+    $('dlgImg').style.display = 'block'
+  }
   $('dlg').showModal()
 }
 
 function openPackDlg(pack) {
   selectedPack = pack
   selectedAsset = null
+  $('dlgPerler').hidden = true
+  $('dlgPerler').innerHTML = ''
   const { total, have, missing } = packProgress(pack)
   const paidNeed = missing.filter((a) => !a.free).length
   const cover = assetsOfPack(pack)[0]
@@ -342,6 +387,12 @@ $('dlg').addEventListener('close', () => {
 })
 
 $('btnWatchAd').onclick = () => watchAd(true)
+$('btnIdentity').onclick = () => {
+  displayName = isCreator() ? '游客' : '小小山将将'
+  saveIdentity()
+  refreshIdentityUi()
+  setStatus(isCreator() ? '已切换为小山，可进创作台' : '已退出创作身份')
+}
 $('btnReset').onclick = () => {
   localStorage.removeItem(STORAGE_KEY)
   owned = new Set()
@@ -359,8 +410,10 @@ $('btnReset').onclick = () => {
 async function main() {
   const res = await fetch('../assets/manifest.json')
   manifest = await res.json()
+  loadIdentity()
   loadState()
   seedDefaults()
+  refreshIdentityUi()
   refreshTicket()
   applyStage()
   renderModes()

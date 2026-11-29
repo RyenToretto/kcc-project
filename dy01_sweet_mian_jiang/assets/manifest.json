@@ -209,7 +209,8 @@
       "projectId": "smj_app_shell",
       "author": "小小山将将",
       "free": false,
-      "file": "smj_app_shell/perler/perler_heart.svg"
+      "file": "smj_app_shell/perler/perler_heart.svg",
+      "source": "smj_app_shell/perler/perler_heart.source.json"
     }
   ]
 }

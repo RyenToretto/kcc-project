@@ -18,8 +18,10 @@
           </div>
         </div>
         <div class="meta">
-          <span>创作者：小小山将将</span>
+          <span id="identityLabel">游客模式</span>
           <span id="ticketBadge">下载权 0</span>
+          <a id="btnCreate" class="btn accent create-entry" href="./create.html" hidden>创作台</a>
+          <button type="button" id="btnIdentity" class="btn ghost">切换为小山创作身份</button>
         </div>
       </header>
 
@@ -50,6 +52,7 @@
       <form method="dialog" class="dlg-body">
         <h2 id="dlgTitle">预览</h2>
         <img id="dlgImg" alt="预览图" />
+        <div id="dlgPerler" class="dlg-perler" hidden></div>
         <p id="dlgDesc"></p>
         <div class="dlg-actions">
           <button value="cancel" class="btn ghost">关闭</button>

@@ -1,0 +1,104 @@
+.create-app {
+  padding-bottom: 40px;
+}
+
+.gate-msg {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fde8e8;
+  border: 2px solid #c45c5c;
+  color: #5c2020;
+}
+
+.type-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.type-nav .tab.active {
+  background: var(--caramel);
+  border-color: var(--caramel);
+}
+
+.hint {
+  margin: 0 0 12px;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.toolbar select {
+  margin-left: 6px;
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 2px solid var(--caramel);
+  background: var(--foam);
+}
+
+.studio-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 800px) {
+  .studio-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor-grid {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  background: #ececec;
+  border-radius: 16px;
+  border: 3px solid var(--caramel);
+  touch-action: none;
+}
+
+.editor-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: crosshair;
+}
+
+.editor-cell.filled {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.live-sheet {
+  min-height: 200px;
+}
+
+.generic-card {
+  background: var(--foam);
+  border: 2px solid rgba(196, 120, 58, 0.45);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.generic-card h2 {
+  margin: 0 0 8px;
+}
+
+.muted {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.slot-line {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,23 @@
+{
+  "cols": 11,
+  "rows": 10,
+  "palette": [
+    { "id": "H7", "hex": "#1a1210", "name": "黑" },
+    { "id": "F24", "hex": "#e8789a", "name": "玫粉" },
+    { "id": "F9", "hex": "#f2a0b4", "name": "浅粉" },
+    { "id": "H2", "hex": "#fff8f0", "name": "米白" },
+    { "id": "B12", "hex": "#3d6b4f", "name": "叶绿" }
+  ],
+  "cells": [
+    [null, null, "H7", "H7", null, null, null, "H7", "H7", null, null],
+    [null, "H7", "F24", "F24", "H7", null, "H7", "F24", "F24", "H7", null],
+    ["H7", "F24", "F9", "F24", "F24", "H7", "F24", "F24", "F9", "F24", "H7"],
+    ["H7", "F24", "F24", "F24", "F24", "F24", "F24", "F24", "F24", "F24", "H7"],
+    ["H7", "F24", "F24", "H2", "F24", "F24", "F24", "H2", "F24", "F24", "H7"],
+    [null, "H7", "F24", "F24", "F24", "F24", "F24", "F24", "F24", "H7", null],
+    [null, null, "H7", "F24", "F24", "B12", "F24", "F24", "H7", null, null],
+    [null, null, null, "H7", "F24", "F24", "F24", "H7", null, null, null],
+    [null, null, null, null, "H7", "F24", "H7", null, null, null, null],
+    [null, null, null, null, null, "H7", null, null, null, null, null]
+  ]
+}
