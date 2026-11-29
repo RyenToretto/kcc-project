@@ -66,3 +66,8 @@ alwaysApply: false
 | `✅` | 已完成 | **否** |
 
 产品未拍板 → 进 `docs/waitConfirm/`，台账标 `⛔️` 或 `❎`，禁止臆造结论开工。
+
+## UI 任务与 Playwright 门禁
+
+涉及用户可见页的子任务：标 `✅` / 提交前须满足 `.cursor/rules/playwright-mcp-debug.mdc`「开发与提交门禁」（chrome-debug + 场景脚本 + `report.ok` + 洁净 console）。  
+纯模型 / `verify` 课可只跑 `npm run verify:smj`。

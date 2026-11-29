@@ -37,6 +37,19 @@ alwaysApply: true
 - 过滤白名单仅限无害噪声（如 favicon、已知第三方 DEPRECATED）；业务相关 error / pageerror 一律失败。
 - 脚本进程自身：`PASS`/`FAIL` 清晰；非 0 退出码表示未通过。
 
+## 开发与提交门禁（强制）
+
+凡改动**用户可见 Web / 本地预览页**（例：`dy01_*/client/**`、会改交互的静态页），在宣称完成或 `git commit` 之前必须：
+
+1. 用户已启动或可确认 `~/bin/chrome-debug`（`9222/json/version` 可用）。
+2. 被测服务已起（如 `npm run smj:serve`）。
+3. 跑对应场景脚本（甜面将：`npm run pw:smj` 或 `.playwright-mcp/scripts/<topic>.mjs`）。
+4. **`report.ok === true`**，且终端无异常失败输出；浏览器 **console error / pageerror** 无业务异常（白名单外一律失败）。
+5. 截图与 `report.json` 落在 `.playwright-mcp/logs/<topic>/` 留证；**不要**把 logs 产物提交进 git。
+
+无 UI 的纯模型 / 单测改动：跑 `npm run verify`（或 `verify:smj`）即可，不强制 Playwright。  
+台账任务涉及 UI 时：标 `✅` 前必须满足本门禁；细则见 skill。
+
 ## 脚本约定
 
 - 临时脚本写 `.playwright-mcp/scripts/`，可复用 `_helpers.mjs`（CDP 连接、截图、reporter）。

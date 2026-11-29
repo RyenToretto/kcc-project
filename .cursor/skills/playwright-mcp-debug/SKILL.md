@@ -13,6 +13,7 @@ description: >-
 - 要用浏览器把本地页 / 小游戏预览页跑通场景
 - 需要截图留证、检查 console / pageerror
 - 用户已或将启动 `~/bin/chrome-debug`
+- **提交前**：刚改过 `dy01_*/client/**` 等用户可见页（见 rule「开发与提交门禁」）
 
 ## 前置
 
@@ -29,8 +30,17 @@ curl -s http://127.0.0.1:9222/json/version
 2. 在 `.playwright-mcp/scripts/` 写/更新场景脚本（可复制本 skill 的 `templates/`）。
 3. 产物目录：`.playwright-mcp/logs/<topic>/`。
 4. 脚本内：`connectOverCDP` → 独立 context → 挂 console/pageerror → 逐步操作并 `shot` → 写 `report.json`。
-5. `report.ok === true` 且无异常 console/pageerror 才收工。
+5. `report.ok === true` 且无异常 console/pageerror 才收工；**未通过不得 commit / 不得把 UI 任务标 ✅**。
 6. 确认临时 png/har 未误提交（目录已 gitignore）。
+
+## 甜面将快捷
+
+```bash
+# 终端 A：~/bin/chrome-debug
+# 终端 B：
+npm run smj:serve
+npm run pw:smj   # → .playwright-mcp/logs/smj-p0-gallery/
+```
 
 ## 连接样板
 

@@ -21,6 +21,7 @@ description: >-
 1. 用户说实现 / 开发 / 优化 / 修复 → 先台账再编码。
 2. 阻塞原因写进台账；产品未拍板走 skill `wait-confirm`。
 3. `✅` 后从 `TASK.md` 删行，细节留在 `{id}.md`。
+4. UI 相关 `✅`：先按 skill `playwright-mcp-debug` 跑通留证，再改状态。
 
 ## 清理（可选）
 

@@ -8,6 +8,7 @@
 
 | ID | 标题 | 路径 |
 | --- | --- | --- |
+| t1-smj-p0-close | 甜面将 P0 收口（套装/激励/拼豆/槽位/远程/Cocos/PW） | [t1-smj-p0-close.md](./t1-smj-p0-close.md) |
 
 ### ⚠️ 部分完成
 
