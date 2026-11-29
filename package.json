@@ -13,10 +13,12 @@
     "verify:smj": "tsx scripts/verify_modules.ts dy01_sweet_mian_jiang",
     "smj:skins": "tsx dy01_sweet_mian_jiang/scripts/generate_official_skins.ts",
     "smj:test": "tsx scripts/verify_modules.ts dy01_sweet_mian_jiang",
-    "smj:serve": "npx --yes serve dy01_sweet_mian_jiang -p 5177"
+    "smj:serve": "npx --yes serve dy01_sweet_mian_jiang -p 5177",
+    "pw:smj": "node .playwright-mcp/scripts/smj-p0-gallery.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
+    "playwright": "^1.65.1",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
   }

@@ -10,3 +10,6 @@ local/
 .vscode/
 *.tsbuildinfo
 .creator/
+
+# Playwright MCP 留证产物（截图 / report）；脚本可入库
+.playwright-mcp/logs/
