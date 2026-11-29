@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>甜面将 · SweetMianJiang</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="brand">
+          <span class="mark">酱</span>
+          <div>
+            <h1>甜面将</h1>
+            <p>SweetMianJiang · 皮肤广场（本地 P0）</p>
+          </div>
+        </div>
+        <div class="meta">
+          <span>创作者：小小山将将</span>
+          <span id="ticketBadge">下载权 0</span>
+        </div>
+      </header>
+
+      <section class="stage" id="stage">
+        <div class="stage-bg" id="stageBg"></div>
+        <div class="stage-card" id="stageCard">
+          <div class="avatar-wrap" id="avatarWrap">
+            <div class="avatar-face"></div>
+            <img id="frameOverlay" class="frame-overlay" alt="边框" />
+          </div>
+          <p class="stage-hint">当前装备：背景 + 头像框（来自官方壳）</p>
+        </div>
+      </section>
+
+      <nav class="tabs" id="tabs"></nav>
+
+      <main class="grid" id="grid"></main>
+
+      <footer class="foot">
+        <button type="button" id="btnWatchAd" class="btn primary">看激励视频（+1 下载权）</button>
+        <button type="button" id="btnReset" class="btn ghost">清空本地进度</button>
+        <span id="status"></span>
+      </footer>
+    </div>
+
+    <dialog id="dlg">
+      <form method="dialog" class="dlg-body">
+        <h2 id="dlgTitle">预览</h2>
+        <img id="dlgImg" alt="预览图" />
+        <p id="dlgDesc"></p>
+        <div class="dlg-actions">
+          <button value="cancel" class="btn ghost">关闭</button>
+          <button value="download" id="dlgDownload" class="btn primary">下载</button>
+          <button value="equip" id="dlgEquip" class="btn accent">装备到槽位</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
