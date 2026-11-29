@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF3E6"/>
+      <stop offset="100%" stop-color="#E8C9A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <text x="360" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#8B3A2A" opacity="0.2">甜面将</text>
+     <path d="M200 700 Q360 620 520 700 T720 700" fill="none" stroke="#C4783A" stroke-width="6" opacity="0.3"/>
+  <circle cx="120" cy="180" r="60" fill="#F2B8C6" opacity="0.25"/>
+  <circle cx="600" cy="980" r="90" fill="#C4783A" opacity="0.18"/>
+</svg>

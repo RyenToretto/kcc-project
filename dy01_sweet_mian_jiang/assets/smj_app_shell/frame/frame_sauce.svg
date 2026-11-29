@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="24" y="24" width="464" height="464" rx="48" fill="none" stroke="#8B3A2A" stroke-width="28"/>
+  <rect x="52" y="52" width="408" height="408" rx="36" fill="none" stroke="#F7E8D3" stroke-width="10" opacity="0.9"/>
+  <circle cx="72" cy="72" r="18" fill="#C4783A"/>
+  <circle cx="440" cy="72" r="18" fill="#C4783A"/>
+  <circle cx="72" cy="440" r="18" fill="#C4783A"/>
+  <circle cx="440" cy="440" r="18" fill="#C4783A"/>
+  <path d="M180 40 h152" stroke="#D4A017" stroke-width="8" stroke-linecap="round"/>
+  <text x="256" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8B3A2A">小山</text>
+</svg>

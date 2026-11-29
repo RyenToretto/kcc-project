@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3D2A33"/>
+      <stop offset="100%" stop-color="#5C3D4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <circle cx="360" cy="320" r="70" fill="#D4A017" opacity="0.35"/>
+     <text x="360" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#F7E8D3" opacity="0.5">结算</text>
+  <circle cx="120" cy="180" r="60" fill="#F2B8C6" opacity="0.25"/>
+  <circle cx="600" cy="980" r="90" fill="#C4783A" opacity="0.18"/>
+</svg>

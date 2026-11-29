@@ -1,0 +1,215 @@
+{
+  "product": "SweetMianJiang",
+  "productZh": "甜面将",
+  "creator": "小小山将将",
+  "version": 1,
+  "projects": [
+    {
+      "id": "smj_app_shell",
+      "name": "甜面将·官方壳",
+      "author": "小小山将将",
+      "packIds": [
+        "pack_ico_basic",
+        "pack_frame_v1",
+        "pack_bg_v1",
+        "pack_panel_v1",
+        "pack_girl_spring",
+        "pack_perler_heart"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "pack_ico_basic",
+      "name": "常用 ICO 套",
+      "projectId": "smj_app_shell",
+      "assetIds": ["ico_home", "ico_settings", "ico_back", "ico_gift"]
+    },
+    {
+      "id": "pack_frame_v1",
+      "name": "爆款边框套",
+      "projectId": "smj_app_shell",
+      "assetIds": ["frame_cream", "frame_gold", "frame_sauce"]
+    },
+    {
+      "id": "pack_bg_v1",
+      "name": "大厅与结算背景",
+      "projectId": "smj_app_shell",
+      "assetIds": ["bg_hall", "bg_settle"]
+    },
+    {
+      "id": "pack_panel_v1",
+      "name": "卡片面板",
+      "projectId": "smj_app_shell",
+      "assetIds": ["panel_card"]
+    },
+    {
+      "id": "pack_girl_spring",
+      "name": "春日女孩零件",
+      "projectId": "smj_app_shell",
+      "assetIds": ["part_head", "part_body", "cloth_dress"]
+    },
+    {
+      "id": "pack_perler_heart",
+      "name": "拼豆·小心心",
+      "projectId": "smj_app_shell",
+      "assetIds": ["perler_heart"]
+    }
+  ],
+  "assets": [
+    {
+      "id": "ico_home",
+      "name": "首页",
+      "category": "icon",
+      "slot": "ico_home",
+      "packId": "pack_ico_basic",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": true,
+      "file": "smj_app_shell/ico/ico_home.svg"
+    },
+    {
+      "id": "ico_settings",
+      "name": "设置",
+      "category": "icon",
+      "slot": "ico_settings",
+      "packId": "pack_ico_basic",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": true,
+      "file": "smj_app_shell/ico/ico_settings.svg"
+    },
+    {
+      "id": "ico_back",
+      "name": "返回",
+      "category": "icon",
+      "slot": "ico_back",
+      "packId": "pack_ico_basic",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": true,
+      "file": "smj_app_shell/ico/ico_back.svg"
+    },
+    {
+      "id": "ico_gift",
+      "name": "礼物/广告",
+      "category": "icon",
+      "slot": "ico_gift",
+      "packId": "pack_ico_basic",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/ico/ico_gift.svg"
+    },
+    {
+      "id": "frame_cream",
+      "name": "奶油边框",
+      "category": "frame",
+      "slot": "frame_avatar",
+      "packId": "pack_frame_v1",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": true,
+      "file": "smj_app_shell/frame/frame_cream.svg"
+    },
+    {
+      "id": "frame_gold",
+      "name": "金印边框",
+      "category": "frame",
+      "slot": "frame_avatar",
+      "packId": "pack_frame_v1",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/frame/frame_gold.svg"
+    },
+    {
+      "id": "frame_sauce",
+      "name": "酱色边框",
+      "category": "frame",
+      "slot": "frame_avatar",
+      "packId": "pack_frame_v1",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/frame/frame_sauce.svg"
+    },
+    {
+      "id": "bg_hall",
+      "name": "大厅奶油背景",
+      "category": "background",
+      "slot": "bg_main",
+      "packId": "pack_bg_v1",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": true,
+      "file": "smj_app_shell/bg/bg_hall.svg"
+    },
+    {
+      "id": "bg_settle",
+      "name": "结算暮色背景",
+      "category": "background",
+      "slot": "bg_settle",
+      "packId": "pack_bg_v1",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/bg/bg_settle.svg"
+    },
+    {
+      "id": "panel_card",
+      "name": "奶油卡片底",
+      "category": "ui_panel",
+      "slot": "panel_card",
+      "packId": "pack_panel_v1",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": true,
+      "file": "smj_app_shell/panel/panel_card.svg"
+    },
+    {
+      "id": "part_head",
+      "name": "女孩·头",
+      "category": "character_part",
+      "slot": "part_head",
+      "packId": "pack_girl_spring",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/character/part_head.svg"
+    },
+    {
+      "id": "part_body",
+      "name": "女孩·身",
+      "category": "character_part",
+      "slot": "part_body",
+      "packId": "pack_girl_spring",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/character/part_body.svg"
+    },
+    {
+      "id": "cloth_dress",
+      "name": "夏装裙",
+      "category": "clothing",
+      "slot": "cloth_dress",
+      "packId": "pack_girl_spring",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/character/cloth_dress.svg"
+    },
+    {
+      "id": "perler_heart",
+      "name": "拼豆小心心",
+      "category": "perler",
+      "slot": "perler_pattern",
+      "packId": "pack_perler_heart",
+      "projectId": "smj_app_shell",
+      "author": "小小山将将",
+      "free": false,
+      "file": "smj_app_shell/perler/perler_heart.svg"
+    }
+  ]
+}
