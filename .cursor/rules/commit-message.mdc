@@ -1,0 +1,46 @@
+---
+description: Git commit message 规范；禁止 AI co-author trailer
+alwaysApply: true
+---
+
+# Commit Message
+
+```text
+type(scope): 中文描述
+```
+
+- `type` 与 `scope` 用英文；**subject 必须中文**
+- 关联台账时在描述末尾括号写任务 ID：`feat(smj): 装备背景槽位（t1-smj-gallery-02）`
+- body 可选，中文分点写影响面与验证方式
+
+## type
+
+`feat` / `fix` / `docs` / `style` / `refactor` / `perf` / `test` / `build` / `ci` / `chore` / `revert`
+
+## scope（常用）
+
+| scope | 用途 |
+| --- | --- |
+| `smj` | 甜面将 |
+| `dy01` | dy01 产品目录级 |
+| `verify` | 验证脚本 |
+| `playwright` | CDP / 场景门禁 |
+| `docs` | 文档 / 台账 |
+| `cursor` | rules / skills |
+| 阶段目录名 | 如 `00_editor_basics` |
+
+## 禁止
+
+- **禁止**任何 AI co-author / 助手署名 trailer，包括但不限于：
+  - `Co-authored-by: Cursor <cursoragent@cursor.com>`
+  - `Co-authored-by: *` 指向 Cursor / Copilot / ChatGPT 等助手账号
+  - 等价的 `Signed-off-by` 助手身份、`Made-with: Cursor` 等元信息脚注
+- 禁止英文 subject、无 type、空洞 `feat: update`、subject 超过约 100 字
+
+## 示例
+
+```text
+feat(smj): 本地皮肤广场支持激励下载权
+chore(cursor): 沉淀 Playwright CDP 调试规范
+docs(task): 登记甜面将 P0 台账
+```

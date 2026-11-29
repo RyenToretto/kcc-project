@@ -1,0 +1,44 @@
+---
+description: Playwright + chrome-debug（CDP 9222）联调与产物落盘规范
+alwaysApply: true
+---
+
+# Playwright MCP 调试规范
+
+## 浏览器
+
+- 只用固定调试 Chrome：先确认 `http://127.0.0.1:9222/json/version` 可用；否则请用户执行 `~/bin/chrome-debug`。
+- 禁止临时 `--user-data-dir=/tmp/...`，禁止打默认日常 Chrome Profile，禁止 `pkill` 杀用户 Chrome。
+- 连接方式：`chromium.connectOverCDP('http://127.0.0.1:9222')`；优先新建独立 `browserContext`（避免抢已有标签）。
+
+## 产物目录（强制）
+
+```text
+.playwright-mcp/
+  scripts/           # 场景 / 门禁脚本（可入库）；一次性探测也可放此
+  logs/<topic>/      # 截图、report.json、HAR/trace（gitignore）
+```
+
+- `<topic>` 用 kebab-case，例如 `smj-p0-gallery`。
+- **禁止**把 png / jpeg / webp / gif / har / zip / trace 堆在仓库根目录或业务源码旁。
+- 提交前检查：`git status --porcelain` 不应出现 `logs/` 下产物（除非是有意入库的业务静态资源）。
+
+## 报告合同
+
+每个 `logs/<topic>/` 至少：
+
+- 场景截图：`01-....png` …；崩溃兜底 `99-crash.png`
+- `report.json`：`{ ok, checks[{ok,message,detail}], consoleErrors, pageErrors }`
+- **仅 `report.ok === true` 视为场景通过**
+
+## 控制台与终端洁净
+
+- 监听 `page.on('console')`（error）与 `page.on('pageerror')`。
+- 过滤白名单仅限无害噪声（如 favicon、已知第三方 DEPRECATED）；业务相关 error / pageerror 一律失败。
+- 脚本进程自身：`PASS`/`FAIL` 清晰；非 0 退出码表示未通过。
+
+## 脚本约定
+
+- 临时脚本写 `.playwright-mcp/scripts/`，可复用 `_helpers.mjs`（CDP 连接、截图、reporter）。
+- 断言用户可见行为 + 关键状态；失败立即截图再写 report。
+- 细则见 skill：`.cursor/skills/playwright-mcp-debug/SKILL.md`
