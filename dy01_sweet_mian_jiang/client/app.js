@@ -18,9 +18,14 @@ let owned = new Set()
 /** @type {Record<string, string>} */
 let equip = {}
 let tickets = 0
+/** @type {'asset' | 'pack'} */
+let browseMode = 'asset'
 let activeCategory = 'all'
+let activeProjectId = 'all'
 /** @type {any} */
-let selected = null
+let selectedAsset = null
+/** @type {any} */
+let selectedPack = null
 
 const $ = (id) => document.getElementById(id)
 
@@ -30,6 +35,22 @@ function assetUrl(file) {
 
 function freeIds() {
   return new Set(manifest.assets.filter((a) => a.free).map((a) => a.id))
+}
+
+function projectName(projectId) {
+  return manifest.projects.find((p) => p.id === projectId)?.name || projectId
+}
+
+function assetsOfPack(pack) {
+  return pack.assetIds
+    .map((id) => manifest.assets.find((a) => a.id === id))
+    .filter(Boolean)
+}
+
+function packProgress(pack) {
+  const list = assetsOfPack(pack)
+  const have = list.filter((a) => owned.has(a.id)).length
+  return { total: list.length, have, missing: list.filter((a) => !owned.has(a.id)) }
 }
 
 function loadState() {
@@ -82,17 +103,57 @@ function applyStage() {
   }
 }
 
-function renderTabs() {
-  const cats = ['all', ...new Set(manifest.assets.map((a) => a.category))]
-  const tabs = $('tabs')
-  tabs.innerHTML = ''
-  for (const c of cats) {
+function renderModes() {
+  const modes = $('modes')
+  modes.innerHTML = ''
+  for (const [id, label] of [
+    ['asset', '单件'],
+    ['pack', '套装'],
+  ]) {
     const btn = document.createElement('button')
     btn.type = 'button'
-    btn.className = `tab${c === activeCategory ? ' active' : ''}`
-    btn.textContent = CATEGORY_LABELS[c] || c
+    btn.className = `mode${browseMode === id ? ' active' : ''}`
+    btn.textContent = label
+    btn.dataset.mode = id
     btn.onclick = () => {
-      activeCategory = c
+      browseMode = /** @type {'asset' | 'pack'} */ (id)
+      selectedAsset = null
+      selectedPack = null
+      renderModes()
+      renderTabs()
+      renderGrid()
+    }
+    modes.appendChild(btn)
+  }
+}
+
+function renderTabs() {
+  const tabs = $('tabs')
+  tabs.innerHTML = ''
+  if (browseMode === 'asset') {
+    const cats = ['all', ...new Set(manifest.assets.map((a) => a.category))]
+    for (const c of cats) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = `tab${c === activeCategory ? ' active' : ''}`
+      btn.textContent = CATEGORY_LABELS[c] || c
+      btn.onclick = () => {
+        activeCategory = c
+        renderTabs()
+        renderGrid()
+      }
+      tabs.appendChild(btn)
+    }
+    return
+  }
+  const projects = [{ id: 'all', name: '全部项目' }, ...manifest.projects]
+  for (const p of projects) {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = `tab${p.id === activeProjectId ? ' active' : ''}`
+    btn.textContent = p.name
+    btn.onclick = () => {
+      activeProjectId = p.id
       renderTabs()
       renderGrid()
     }
@@ -103,6 +164,10 @@ function renderTabs() {
 function renderGrid() {
   const grid = $('grid')
   grid.innerHTML = ''
+  if (browseMode === 'pack') {
+    renderPackGrid(grid)
+    return
+  }
   const list =
     activeCategory === 'all'
       ? manifest.assets
@@ -110,6 +175,7 @@ function renderGrid() {
   for (const a of list) {
     const card = document.createElement('article')
     card.className = 'card'
+    card.dataset.assetId = a.id
     const isOwned = owned.has(a.id)
     card.innerHTML = `
       <img src="${assetUrl(a.file)}" alt="${a.name}" />
@@ -117,18 +183,79 @@ function renderGrid() {
       <div class="tag">${a.slot} · ${a.category}</div>
       <span class="badge ${isOwned ? 'owned' : ''}">${isOwned ? '已拥有' : a.free ? '免费' : '需广告'}</span>
     `
-    card.onclick = () => openDlg(a)
+    card.onclick = () => openAssetDlg(a)
     grid.appendChild(card)
   }
 }
 
-function openDlg(a) {
-  selected = a
+function renderPackGrid(grid) {
+  const packs =
+    activeProjectId === 'all'
+      ? manifest.packs
+      : manifest.packs.filter((p) => p.projectId === activeProjectId)
+  for (const pack of packs) {
+    const list = assetsOfPack(pack)
+    const { total, have, missing } = packProgress(pack)
+    const cover = list[0]
+    const paidNeed = missing.filter((a) => !a.free).length
+    const card = document.createElement('article')
+    card.className = 'card pack-card'
+    card.dataset.packId = pack.id
+    const badge =
+      missing.length === 0
+        ? '<span class="badge owned">套装已齐</span>'
+        : paidNeed === 0
+          ? '<span class="badge">免费可领</span>'
+          : `<span class="badge">需 ${paidNeed} 下载权</span>`
+    card.innerHTML = `
+      <img src="${cover ? assetUrl(cover.file) : ''}" alt="${pack.name}" />
+      <h3>${pack.name}</h3>
+      <div class="tag">${projectName(pack.projectId)} · ${have}/${total}</div>
+      ${badge}
+    `
+    card.onclick = () => openPackDlg(pack)
+    grid.appendChild(card)
+  }
+}
+
+function openAssetDlg(a) {
+  selectedAsset = a
+  selectedPack = null
   $('dlgTitle').textContent = a.name
   $('dlgImg').src = assetUrl(a.file)
+  $('dlgImg').style.display = 'block'
   $('dlgDesc').textContent = `${a.category} / ${a.slot} · 作者 ${a.author}${
     owned.has(a.id) ? ' · 已在库中' : a.free ? ' · 免费可领' : ' · 需消耗下载权'
   }`
+  $('dlgDownload').textContent = '下载'
+  $('dlgDownload').hidden = false
+  $('dlgEquip').hidden = false
+  $('dlg').showModal()
+}
+
+function openPackDlg(pack) {
+  selectedPack = pack
+  selectedAsset = null
+  const { total, have, missing } = packProgress(pack)
+  const paidNeed = missing.filter((a) => !a.free).length
+  const cover = assetsOfPack(pack)[0]
+  $('dlgTitle').textContent = pack.name
+  if (cover) {
+    $('dlgImg').src = assetUrl(cover.file)
+    $('dlgImg').style.display = 'block'
+  } else {
+    $('dlgImg').style.display = 'none'
+  }
+  $('dlgDesc').textContent = `${projectName(pack.projectId)} · 进度 ${have}/${total}${
+    missing.length === 0
+      ? ' · 已全部在库'
+      : paidNeed === 0
+        ? ' · 剩余均为免费件'
+        : ` · 领取整套还需 ${paidNeed} 次下载权`
+  }`
+  $('dlgDownload').textContent = '下载这一套'
+  $('dlgDownload').hidden = false
+  $('dlgEquip').hidden = true
   $('dlg').showModal()
 }
 
@@ -162,27 +289,52 @@ function takeAsset(id) {
   return 'ok'
 }
 
+/** 按件扣权领取整套；免费件不计权 */
+function takePack(packId) {
+  const pack = manifest.packs.find((p) => p.id === packId)
+  if (!pack) return 'missing'
+  const missing = assetsOfPack(pack).filter((a) => !owned.has(a.id))
+  if (!missing.length) return 'owned'
+  const paidNeed = missing.filter((a) => !a.free).length
+  if (paidNeed > tickets) return 'need_ad'
+  for (const a of missing) {
+    if (!a.free) tickets -= 1
+    owned.add(a.id)
+  }
+  refreshTicket()
+  saveState()
+  return 'ok'
+}
+
 function equipSelected() {
-  if (!selected) return
-  if (!owned.has(selected.id)) {
+  if (!selectedAsset) return
+  if (!owned.has(selectedAsset.id)) {
     setStatus('请先下载再装备')
     return
   }
-  equip[selected.slot] = selected.id
+  equip[selectedAsset.slot] = selectedAsset.id
   saveState()
   applyStage()
-  setStatus(`已装备 ${selected.name} → ${selected.slot}`)
+  setStatus(`已装备 ${selectedAsset.name} → ${selectedAsset.slot}`)
   renderGrid()
 }
 
 $('dlg').addEventListener('close', () => {
   const v = $('dlg').returnValue
-  if (v === 'download' && selected) {
-    const r = takeAsset(selected.id)
+  if (v === 'download' && selectedPack) {
+    const r = takePack(selectedPack.id)
+    if (r === 'need_ad') setStatus('下载权不足，请先看激励视频')
+    else if (r === 'owned') setStatus('该套已全部在库')
+    else {
+      setStatus(`已下载套装 ${selectedPack.name}`)
+      renderGrid()
+    }
+  } else if (v === 'download' && selectedAsset) {
+    const r = takeAsset(selectedAsset.id)
     if (r === 'need_ad') setStatus('下载权不足，请先看激励视频')
     else if (r === 'owned') setStatus('已在库中')
     else {
-      setStatus(`已下载 ${selected.name}`)
+      setStatus(`已下载 ${selectedAsset.name}`)
       renderGrid()
     }
   }
@@ -198,6 +350,8 @@ $('btnReset').onclick = () => {
   seedDefaults()
   refreshTicket()
   applyStage()
+  renderModes()
+  renderTabs()
   renderGrid()
   setStatus('已重置为官方免费皮')
 }
@@ -209,9 +363,10 @@ async function main() {
   seedDefaults()
   refreshTicket()
   applyStage()
+  renderModes()
   renderTabs()
   renderGrid()
-  setStatus(`已加载 ${manifest.assets.length} 件官方皮肤`)
+  setStatus(`已加载 ${manifest.assets.length} 件 / ${manifest.packs.length} 套`)
 }
 
 main().catch((err) => {

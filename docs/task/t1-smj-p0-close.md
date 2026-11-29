@@ -7,13 +7,13 @@
 
 | 子任务 | 状态 | 说明 |
 | --- | --- | --- |
-| t1-smj-p0-close-01 | ⭕️ | 广场：按 Project / Pack 浏览；支持「下载这一套」 |
+| t1-smj-p0-close-01 | ✅ | 广场：按 Project / Pack 浏览；支持「下载这一套」（Web client + pw） |
 | t1-smj-p0-close-02 | ⭕️ | 激励：UI 可模拟「中途关闭不发奖」；每日免费 N 次可配置 |
 | t1-smj-p0-close-03 | ⭕️ | 拼豆：网格预览（非仅静图） |
 | t1-smj-p0-close-04 | ⭕️ | 本游戏槽位：icon / panel 等可装备并在舞台可见 |
 | t1-smj-p0-close-05 | ⭕️ | 远程图策略说明 + client 支持换 baseURL（占位本地、余下可指 CDN） |
 | t1-smj-p0-close-06 | ⭕️ | Cocos 3.8 抖音工程骨架：读同一 manifest、假广告单测对齐 |
-| t1-smj-p0-close-07 | ⭕️ | Playwright：覆盖套装下载 / 拼豆预览等新场景；提交前门禁已写入流程 |
+| t1-smj-p0-close-07 | ⚠️ | Playwright：套装场景已覆盖；拼豆预览等新场景待补 |
 
 ## 本阶段明确不做（标 ❎，勿开做）
 
