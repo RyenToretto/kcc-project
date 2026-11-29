@@ -9,7 +9,11 @@
   },
   "scripts": {
     "verify": "tsx scripts/verify_modules.ts",
-    "verify:dir": "tsx scripts/verify_modules.ts"
+    "verify:dir": "tsx scripts/verify_modules.ts",
+    "verify:smj": "tsx scripts/verify_modules.ts dy01_sweet_mian_jiang",
+    "smj:skins": "tsx dy01_sweet_mian_jiang/scripts/generate_official_skins.ts",
+    "smj:test": "tsx scripts/verify_modules.ts dy01_sweet_mian_jiang",
+    "smj:serve": "npx --yes serve dy01_sweet_mian_jiang -p 5177"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

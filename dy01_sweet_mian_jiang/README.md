@@ -61,11 +61,23 @@
 
 ---
 
-## 验证
+## 本地开发与测试
 
 ```bash
-npx tsx scripts/verify_modules.ts dy01_sweet_mian_jiang
+npm run verify:smj    # 全部离线课
+npm run smj:skins     # 重生官方 SVG
+npm run smj:serve     # http://127.0.0.1:5177/client/
 ```
+
+详细步骤：`docs/LOCAL_TEST.md`
+
+## 已落地（P0）
+
+| 路径 | 说明 |
+| --- | --- |
+| `assets/` | 官方美化 SVG + `manifest.json` |
+| `02_runtime/` | 下载库 / 激励门禁 / 换皮会话 |
+| `client/` | 本地皮肤广场可玩原型 |
 
 ---
 

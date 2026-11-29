@@ -24,7 +24,7 @@ Cocos Creator（默认 **3.8.x**）+ **抖音小游戏** 从零到精通的个�
 
 | 路径 | 中文名 | 英文名 | 状态 |
 | --- | --- | --- | --- |
-| dy01_sweet_mian_jiang/ | 甜面将 | SweetMianJiang | 🌱 第一阶段策划 + 模型课 |
+| dy01_sweet_mian_jiang/ | 甜面将 | SweetMianJiang | ✅ P0：官方皮 + 运行时 + 本地 Web 原型 |
 | dy01_sumscape/ | （废止）原算本向占位 | — | ⛔ 已废止，见上 |
 
 ## 环境

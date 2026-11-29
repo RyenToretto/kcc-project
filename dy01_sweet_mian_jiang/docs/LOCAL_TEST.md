@@ -1,0 +1,54 @@
+# 甜面将 · 本地测试流程
+
+## 1. 单元 / 模型课（无需浏览器）
+
+在仓库根目录：
+
+```bash
+npm run verify:smj
+# 等价于
+npx tsx scripts/verify_modules.ts dy01_sweet_mian_jiang
+```
+
+应看到 SkinCatalog / DotLineSurface / UserLibrary / EquipAndRewarded / ManifestPlayer 全部通过。
+
+单课：
+
+```bash
+npx tsx dy01_sweet_mian_jiang/02_runtime/L02_ManifestPlayer.ts
+```
+
+## 2. 重生官方皮肤（改过生成脚本后）
+
+```bash
+npm run smj:skins
+```
+
+## 3. 本地 Web 原型（P0 可玩）
+
+```bash
+npm run smj:serve
+```
+
+浏览器打开终端提示的地址（默认 http://127.0.0.1:5177 ），进入 `/client/`：
+
+- 广场按分类浏览 SVG 皮
+- 「看激励视频」增加下载权（完整观看模拟）
+- 付费件需下载权；免费件直接拥有
+- 「装备到槽位」更新舞台背景 / 头像框
+- 进度在 `localStorage`（`smj_p0_state_v1`）
+
+**不要**用 `file://` 直接打开 `index.html`（fetch manifest 会失败）。
+
+## 4. 建议手工验收清单
+
+- [ ] `verify:smj` 全绿
+- [ ] 默认已装备奶油边框 + 大厅背景
+- [ ] 看广告后下载权 +1，可下载金印边框并装备
+- [ ] 中途关闭不发奖：可在控制台调用逻辑或改 `watchAd(false)` 自测
+- [ ] 「清空本地进度」回到免费默认皮
+- [ ] 女孩零件 / 拼豆可预览图
+
+## 5. 与抖音真机的关系
+
+本 client 是 **P0 本地闭环**；Cocos 工程接同一 `manifest` + 远程 URL 后，把 `FakeRewardedAd` 换成 `tt.createRewardedVideoAd` 即可（对齐 `05_ads_share_growth`）。
