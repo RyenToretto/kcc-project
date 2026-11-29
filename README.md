@@ -20,6 +20,13 @@ Cocos Creator（默认 **3.8.x**）+ **抖音小游戏** 从零到精通的个�
 | 09_architecture_expert/ | 架构与专家工程化 | ✅ 已全量生成 |
 | 10_capstone_minigame/ | 超小品毕业项目 | ✅ 已全量生成 |
 
+## 抖音产品（与课程目录分离）
+
+| 路径 | 中文名 | 英文名 | 状态 |
+| --- | --- | --- | --- |
+| dy01_sweet_mian_jiang/ | 甜面将 | SweetMianJiang | 🌱 第一阶段策划 + 模型课 |
+| dy01_sumscape/ | （废止）原算本向占位 | — | ⛔ 已废止，见上 |
+
 ## 环境
 
 ```bash
