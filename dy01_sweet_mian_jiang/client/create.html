@@ -15,7 +15,7 @@
           <span class="mark">酱</span>
           <div>
             <h1>创作台</h1>
-            <p>仅小小山将将 · 多类型点线面 / 拼豆</p>
+            <p>仅小小山将将 · 多类型点线面 / 拼豆无限画布</p>
           </div>
         </div>
         <div class="meta">
@@ -34,11 +34,26 @@
             <label>色号
               <select id="paletteSelect"></select>
             </label>
+            <button type="button" id="btnPaint" class="btn primary">点涂</button>
             <button type="button" id="btnEraser" class="btn ghost">橡皮</button>
             <button type="button" id="btnClear" class="btn ghost">清空</button>
+            <label class="file-btn btn accent">上传图转豆
+              <input id="fileImage" type="file" accept="image/*" hidden />
+            </label>
+            <label>列数
+              <select id="importCols">
+                <option value="24">24</option>
+                <option value="32" selected>32</option>
+                <option value="48">48</option>
+                <option value="64">64</option>
+              </select>
+            </label>
+            <span id="canvasHint" class="canvas-hint">滚轮缩放 · 空格/中键拖移 · 左键涂</span>
           </div>
           <div class="studio-split">
-            <div id="editorGrid" class="editor-grid" aria-label="拼豆网格"></div>
+            <div class="canvas-wrap">
+              <canvas id="editorCanvas" width="640" height="480" aria-label="拼豆无限画布"></canvas>
+            </div>
             <div id="liveSheet" class="live-sheet"></div>
           </div>
         </section>

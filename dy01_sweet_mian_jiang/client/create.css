@@ -45,41 +45,53 @@
   background: var(--foam);
 }
 
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.canvas-hint {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
 .studio-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 14px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .studio-split {
     grid-template-columns: 1fr;
   }
 }
 
-.editor-grid {
-  display: grid;
-  gap: 2px;
-  padding: 10px;
-  background: #ececec;
+.canvas-wrap {
   border-radius: 16px;
   border: 3px solid var(--caramel);
-  touch-action: none;
+  overflow: hidden;
+  background: #d8d8d8;
+  min-height: 420px;
 }
 
-.editor-cell {
-  aspect-ratio: 1;
-  border-radius: 3px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+#editorCanvas {
+  display: block;
+  width: 100%;
+  height: 480px;
   cursor: crosshair;
-}
-
-.editor-cell.filled {
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  touch-action: none;
+  background:
+    linear-gradient(45deg, #ececec 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, #ececec 25%, transparent 25%) 0 0 / 16px 16px,
+    #f6f6f6;
 }
 
 .live-sheet {
   min-height: 200px;
+  max-height: 520px;
+  overflow: auto;
 }
 
 .generic-card {

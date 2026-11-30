@@ -2,7 +2,10 @@ import { renderPerlerSheet } from './perler-sheet.js'
 
 const STORAGE_KEY = 'smj_p0_state_v1'
 const IDENTITY_KEY = 'smj_identity_v1'
+const FREE_KEY = 'smj_daily_free_v1'
 const CREATOR_WHITELIST = ['小小山将将']
+/** 每日免费下载次数（不耗下载权） */
+const DAILY_FREE_N = 1
 
 const CATEGORY_LABELS = {
   all: '全部',
@@ -108,8 +111,43 @@ function setStatus(msg) {
   $('status').textContent = msg
 }
 
+function todayStr() {
+  return new Date().toISOString().slice(0, 10)
+}
+
+function loadFreeState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FREE_KEY) || 'null')
+    if (!raw || raw.day !== todayStr()) return { day: todayStr(), used: 0 }
+    return { day: raw.day, used: Number(raw.used) || 0 }
+  } catch {
+    return { day: todayStr(), used: 0 }
+  }
+}
+
+function saveFreeState(st) {
+  localStorage.setItem(FREE_KEY, JSON.stringify(st))
+}
+
+function freeLeft() {
+  const st = loadFreeState()
+  return Math.max(0, DAILY_FREE_N - st.used)
+}
+
+function consumeFree() {
+  const st = loadFreeState()
+  st.day = todayStr()
+  st.used += 1
+  saveFreeState(st)
+  refreshFreeBadge()
+}
+
 function refreshTicket() {
   $('ticketBadge').textContent = `下载权 ${tickets}`
+}
+
+function refreshFreeBadge() {
+  $('freeBadge').textContent = `今日免费 ${freeLeft()}`
 }
 
 function applyStage() {
@@ -326,6 +364,12 @@ function takeAsset(id) {
     saveState()
     return 'ok'
   }
+  if (freeLeft() > 0) {
+    consumeFree()
+    owned.add(id)
+    saveState()
+    return 'ok_free'
+  }
   if (tickets <= 0) return 'need_ad'
   tickets -= 1
   owned.add(id)
@@ -378,7 +422,10 @@ $('dlg').addEventListener('close', () => {
     const r = takeAsset(selectedAsset.id)
     if (r === 'need_ad') setStatus('下载权不足，请先看激励视频')
     else if (r === 'owned') setStatus('已在库中')
-    else {
+    else if (r === 'ok_free') {
+      setStatus(`已用今日免费次数下载 ${selectedAsset.name}`)
+      renderGrid()
+    } else {
       setStatus(`已下载 ${selectedAsset.name}`)
       renderGrid()
     }
@@ -387,6 +434,7 @@ $('dlg').addEventListener('close', () => {
 })
 
 $('btnWatchAd').onclick = () => watchAd(true)
+$('btnSkipAd').onclick = () => watchAd(false)
 $('btnIdentity').onclick = () => {
   displayName = isCreator() ? '游客' : '小小山将将'
   saveIdentity()
@@ -415,6 +463,7 @@ async function main() {
   seedDefaults()
   refreshIdentityUi()
   refreshTicket()
+  refreshFreeBadge()
   applyStage()
   renderModes()
   renderTabs()

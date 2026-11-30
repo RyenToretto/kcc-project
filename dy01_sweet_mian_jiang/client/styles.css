@@ -307,6 +307,14 @@ body {
   opacity: 0.8;
 }
 
+.free-badge {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--caramel);
+  background: var(--foam);
+}
+
 dialog {
   border: 3px solid var(--caramel);
   border-radius: 24px;

@@ -8,9 +8,10 @@
 | 子任务 | 状态 | 说明 |
 | --- | --- | --- |
 | t1-smj-p0-close-01 | ✅ | 广场：按 Project / Pack 浏览；支持「下载这一套」（Web client + pw） |
-| t1-smj-p0-close-02 | ⭕️ | 激励：UI 可模拟「中途关闭不发奖」；每日免费 N 次可配置 |
+| t1-smj-p0-close-02 | ✅ | 激励：中途关闭不发奖；每日免费 N=1 |
 | t1-smj-p0-close-03 | ✅ | 拼豆说明书：格内色号 + 材料清单；`PERLER_SHEET.md` |
 | t1-smj-p0-close-03b | ✅ | 小山创作台入口（多类型）；拼豆格编辑+实时清单；其它类型占位 |
+| t1-smj-p0-close-03c | ✅ | 拼豆：无限画布（缩放/平移）+ 上传图最近色号填格 |
 | t1-smj-p0-close-04 | ⭕️ | 本游戏槽位：icon / panel 等可装备并在舞台可见 |
 | t1-smj-p0-close-05 | ⭕️ | 远程图策略说明 + client 支持换 baseURL（占位本地、余下可指 CDN） |
 | t1-smj-p0-close-06 | ⭕️ | Cocos 3.8 抖音工程骨架：读同一 manifest、假广告单测对齐 |

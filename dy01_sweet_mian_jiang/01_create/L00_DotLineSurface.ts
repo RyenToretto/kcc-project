@@ -134,6 +134,62 @@ export function paletteHex(sheet: PerlerSheet, id: string | null): string | null
   return sheet.palette.find((p) => p.id === id)?.hex ?? null
 }
 
+export function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const h = hex.replace('#', '')
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+  const n = parseInt(full.slice(0, 6), 16)
+  if (Number.isNaN(n)) return { r: 0, g: 0, b: 0 }
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }
+}
+
+/** 最近色号（欧氏距离）；透明像素由调用方决定是否置空 */
+export function nearestPaletteId(
+  r: number,
+  g: number,
+  b: number,
+  palette: PaletteColor[],
+): string {
+  let best = palette[0]?.id ?? 'H7'
+  let bestD = Infinity
+  for (const p of palette) {
+    const rgb = hexToRgb(p.hex)
+    const d = (r - rgb.r) ** 2 + (g - rgb.g) ** 2 + (b - rgb.b) ** 2
+    if (d < bestD) {
+      bestD = d
+      best = p.id
+    }
+  }
+  return best
+}
+
+/**
+ * 把 RGBA 位图量化成拼豆格（上行优先）。
+ * `data` 长度须为 cols*rows*4。
+ */
+export function imageRgbaToCells(
+  data: Uint8ClampedArray | Uint8Array,
+  cols: number,
+  rows: number,
+  palette: PaletteColor[],
+  alphaMin = 28,
+): (string | null)[][] {
+  const cells: (string | null)[][] = Array.from({ length: rows }, () =>
+    Array.from({ length: cols }, () => null),
+  )
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < cols; x += 1) {
+      const i = (y * cols + x) * 4
+      const a = data[i + 3] ?? 0
+      if (a < alphaMin) {
+        cells[y]![x] = null
+        continue
+      }
+      cells[y]![x] = nearestPaletteId(data[i]!, data[i + 1]!, data[i + 2]!, palette)
+    }
+  }
+  return cells
+}
+
 /** 简单「是否像一件完整皮」的启发式：至少一面，或（拼豆）至少若干点 */
 export function isPublishable(d: SkinDraft, mode: 'normal' | 'perler'): boolean {
   if (mode === 'perler') return d.dots.length >= 4
@@ -184,6 +240,16 @@ export function runTests(): void {
   assert.equal(contrastInk('#1a1a1a'), '#fff8f0')
   assert.equal(contrastInk('#f5f5f5'), '#1a1210')
   assert.equal(paletteHex(sheet, 'F24'), '#e8789a')
+  assert.equal(nearestPaletteId(0, 0, 0, palette), 'H7')
+  assert.equal(nearestPaletteId(250, 250, 250, palette), 'H2')
+  const rgba = new Uint8ClampedArray([
+    0, 0, 0, 255, 255, 255, 255, 255, 0, 0, 0, 10, 232, 120, 154, 255,
+  ])
+  const fromImg = imageRgbaToCells(rgba, 2, 2, palette, 28)
+  assert.equal(fromImg[0]![0], 'H7')
+  assert.equal(fromImg[0]![1], 'H2')
+  assert.equal(fromImg[1]![0], null)
+  assert.equal(fromImg[1]![1], 'F24')
 
   let badLine = false
   try {
