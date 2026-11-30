@@ -4,6 +4,8 @@ const STORAGE_KEY = 'smj_p0_state_v1'
 const IDENTITY_KEY = 'smj_identity_v1'
 const FREE_KEY = 'smj_daily_free_v1'
 const CREATOR_WHITELIST = ['小小山将将']
+/** 本地 P0 默认即以小山身份进入（可退出） */
+const DEFAULT_IDENTITY = '小小山将将'
 /** 每日免费下载次数（不耗下载权） */
 const DAILY_FREE_N = 1
 
@@ -34,7 +36,7 @@ let selectedAsset = null
 /** @type {any} */
 let selectedPack = null
 /** @type {string} */
-let displayName = '游客'
+let displayName = DEFAULT_IDENTITY
 
 const $ = (id) => document.getElementById(id)
 
@@ -43,7 +45,14 @@ function isCreator() {
 }
 
 function loadIdentity() {
-  displayName = localStorage.getItem(IDENTITY_KEY) || '游客'
+  const saved = localStorage.getItem(IDENTITY_KEY)
+  // 显式存过「游客」则尊重；未存过则默认小山并落盘
+  if (saved === null || saved === '') {
+    displayName = DEFAULT_IDENTITY
+    saveIdentity()
+  } else {
+    displayName = saved
+  }
 }
 
 function saveIdentity() {
@@ -53,7 +62,11 @@ function saveIdentity() {
 function refreshIdentityUi() {
   const creator = isCreator()
   $('identityLabel').textContent = creator ? `创作者：${displayName}` : '游客模式'
-  $('btnCreate').hidden = !creator
+  const createBtn = $('btnCreate')
+  createBtn.hidden = !creator
+  createBtn.setAttribute('aria-hidden', creator ? 'false' : 'true')
+  if (!creator) createBtn.setAttribute('hidden', '')
+  else createBtn.removeAttribute('hidden')
   $('btnIdentity').textContent = creator ? '退出创作身份' : '切换为小山创作身份'
 }
 

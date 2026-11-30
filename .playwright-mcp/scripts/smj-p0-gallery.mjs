@@ -154,14 +154,22 @@ try {
   await page.locator('#dlg button[value="cancel"]').click()
   await page.waitForTimeout(200)
 
-  // 创作权限入口
+  // 默认小山身份即有创作台；再测退出→游客→切回
+  await page.goto(BASE, { waitUntil: 'networkidle', timeout: 60000 })
   await page.evaluate(() => localStorage.removeItem('smj_identity_v1'))
   await page.reload({ waitUntil: 'networkidle', timeout: 60000 })
+  let createVisible = await page.locator('#btnCreate').isVisible()
+  const idLabel = await page.locator('#identityLabel').innerText()
+  if (createVisible && /创作者/.test(idLabel)) pass('10 默认小山身份与创作台', idLabel)
+  else fail('10 默认身份异常', `${idLabel} create=${createVisible}`)
   await page.locator('#btnIdentity').click()
-  await page.waitForTimeout(200)
-  const createVisible = await page.locator('#btnCreate').isVisible()
-  if (createVisible) pass('10 小山身份显示创作台入口')
-  else fail('10 创作台入口未出现')
+  await page.waitForTimeout(300)
+  const afterExit = await page.locator('#identityLabel').innerText()
+  const createHidden = await page.locator('#btnCreate').evaluate((el) => el.hasAttribute('hidden'))
+  if (/游客/.test(afterExit) && createHidden) pass('10b 退出后隐藏创作台', afterExit)
+  else fail('10b 退出后仍显示创作台', `${afterExit} hidden=${createHidden}`)
+  await page.locator('#btnIdentity').click()
+  await page.waitForTimeout(300)
   await shot(page, out, '10-creator-entry')
   await Promise.all([
     page.waitForURL(/create\.html/, { timeout: 15000 }),

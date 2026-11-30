@@ -10,6 +10,7 @@ import {
 
 const IDENTITY_KEY = 'smj_identity_v1'
 const CREATOR_WHITELIST = ['小小山将将']
+const DEFAULT_IDENTITY = '小小山将将'
 
 const CREATE_TYPES = [
   {
@@ -59,7 +60,11 @@ let view = { scale: 22, ox: 0, oy: 0 }
 let raf = 0
 
 function isCreator() {
-  const name = localStorage.getItem(IDENTITY_KEY) || '游客'
+  let name = localStorage.getItem(IDENTITY_KEY)
+  if (name === null || name === '') {
+    name = DEFAULT_IDENTITY
+    localStorage.setItem(IDENTITY_KEY, name)
+  }
   return CREATOR_WHITELIST.includes(name)
 }
 
